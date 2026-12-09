@@ -1,6 +1,6 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
     id("application")
 }
 
@@ -13,10 +13,10 @@ repositories {
 
 val flywayVersion = "13.13.0"
 val ktorVersion = "3.6.2"
-val kotlinVersion = "2.4.21"
+val kotlinVersion = "2.5.0"
 val kotestVersion = "6.2.7"
 val logbackVersion = "1.6.8"
-val mockOauth2ServerVersion = "6.1.5"
+val mockOauth2ServerVersion = "7.0.2"
 val testcontainersVersion = "2.0.5"
 val yawkLz4JavaVersion = "1.15.0"
 
