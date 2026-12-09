@@ -11,16 +11,18 @@ repositories {
     maven("https://jitpack.io")
 }
 
-val flywayVersion = "13.12.1"
-val ktorVersion = "3.6.1"
+val flywayVersion = "13.13.0"
+val ktorVersion = "3.6.2"
 val kotlinVersion = "2.4.21"
-val kotestVersion = "6.2.6"
-val logbackVersion = "1.6.6"
-val mockOauth2ServerVersion = "6.1.4"
+val kotestVersion = "6.2.7"
+val logbackVersion = "1.6.8"
+val mockOauth2ServerVersion = "6.1.5"
 val testcontainersVersion = "2.0.5"
-val yawkLz4JavaVersion = "1.14.0"
+val yawkLz4JavaVersion = "1.15.0"
 
 dependencies {
+    implementation(platform("io.netty:netty-bom:4.2.22.Final"))
+
     // -- ktor
     implementation("io.ktor:ktor-server-core-jvm:$ktorVersion")
     implementation("io.ktor:ktor-server-netty-jvm:$ktorVersion")
@@ -37,7 +39,7 @@ dependencies {
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
 
     // -- DB
-    implementation("org.postgresql:postgresql:42.7.14")
+    implementation("org.postgresql:postgresql:42.7.15")
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("org.flywaydb:flyway-database-postgresql:$flywayVersion")
     implementation("com.github.seratch:kotliquery:1.9.1")
@@ -78,16 +80,8 @@ dependencies {
             version { require("3.3.0") }
             because("versjoner <= 3.2.0 har sårbarhet. inkludert i logstash-logback-encoder:9.0")
         }
-        implementation("io.netty:netty-codec-http2") {
-            version {
-                require("4.2.20.Final")
-            }
-            because(
-                "versjoner < 4.2.16.Final har sårbarhet. inkludert i ktor-server-netty-jvm:3.4.2",
-            )
-        }
         testImplementation("org.apache.commons:commons-lang3") {
-            version { require("3.21.0") }
+            version { require("3.22.0") }
             because("Oppdaterer transitiv testavhengighet")
         }
         testImplementation("net.minidev:json-smart") {
